@@ -9,6 +9,7 @@ const items = [
   { to: "/superficie", label: "Superfície de APIs", icon: Radar },
   { to: "/protocolo", label: "Protocolo", icon: Network },
   { to: "/campanha", label: "Campanha Grupo A", icon: Activity },
+  { to: "/demonstracao", label: "Demonstração de evidências", icon: ShieldCheck },
   { to: "/hipoteses", label: "Hipóteses", icon: Lightbulb },
   { to: "/dados", label: "Dados e segredos", icon: Database },
 ] as const;

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CampanhaRouteImport } from './routes/campanha'
 import { Route as DadosRouteImport } from './routes/dados'
+import { Route as DemonstracaoRouteImport } from './routes/demonstracao'
 import { Route as EscopoRouteImport } from './routes/escopo'
 import { Route as HipotesesRouteImport } from './routes/hipoteses'
 import { Route as ProtocoloRouteImport } from './routes/protocolo'
@@ -30,6 +31,11 @@ const CampanhaRoute = CampanhaRouteImport.update({
 const DadosRoute = DadosRouteImport.update({
   id: '/dados',
   path: '/dados',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemonstracaoRoute = DemonstracaoRouteImport.update({
+  id: '/demonstracao',
+  path: '/demonstracao',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EscopoRoute = EscopoRouteImport.update({
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/campanha': typeof CampanhaRoute
   '/dados': typeof DadosRoute
+  '/demonstracao': typeof DemonstracaoRoute
   '/escopo': typeof EscopoRoute
   '/hipoteses': typeof HipotesesRoute
   '/protocolo': typeof ProtocoloRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/campanha': typeof CampanhaRoute
   '/dados': typeof DadosRoute
+  '/demonstracao': typeof DemonstracaoRoute
   '/escopo': typeof EscopoRoute
   '/hipoteses': typeof HipotesesRoute
   '/protocolo': typeof ProtocoloRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/campanha': typeof CampanhaRoute
   '/dados': typeof DadosRoute
+  '/demonstracao': typeof DemonstracaoRoute
   '/escopo': typeof EscopoRoute
   '/hipoteses': typeof HipotesesRoute
   '/protocolo': typeof ProtocoloRoute
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/campanha'
     | '/dados'
+    | '/demonstracao'
     | '/escopo'
     | '/hipoteses'
     | '/protocolo'
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/campanha'
     | '/dados'
+    | '/demonstracao'
     | '/escopo'
     | '/hipoteses'
     | '/protocolo'
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/campanha'
     | '/dados'
+    | '/demonstracao'
     | '/escopo'
     | '/hipoteses'
     | '/protocolo'
@@ -115,6 +127,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CampanhaRoute: typeof CampanhaRoute
   DadosRoute: typeof DadosRoute
+  DemonstracaoRoute: typeof DemonstracaoRoute
   EscopoRoute: typeof EscopoRoute
   HipotesesRoute: typeof HipotesesRoute
   ProtocoloRoute: typeof ProtocoloRoute
@@ -142,6 +155,13 @@ declare module '@tanstack/react-router' {
       path: '/dados'
       fullPath: '/dados'
       preLoaderRoute: typeof DadosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demonstracao': {
+      id: '/demonstracao'
+      path: '/demonstracao'
+      fullPath: '/demonstracao'
+      preLoaderRoute: typeof DemonstracaoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/escopo': {
@@ -179,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CampanhaRoute: CampanhaRoute,
   DadosRoute: DadosRoute,
+  DemonstracaoRoute: DemonstracaoRoute,
   EscopoRoute: EscopoRoute,
   HipotesesRoute: HipotesesRoute,
   ProtocoloRoute: ProtocoloRoute,
